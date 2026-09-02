@@ -1,16 +1,77 @@
-# React + Vite
+# Lumiere
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Lumiere is a React single-page application for browsing movies and TV series. It uses the TMDB API to display trending and popular titles, search results, and media details.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20 or later
+- npm
+- A TMDB API key
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install dependencies:
 
-## Expanding the ESLint configuration
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Copy `.env.example` to `.env`.
+
+3. Set the TMDB API key in `.env`:
+
+   ```env
+   VITE_TMDB_API_KEY=your_api_key_here
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## Available Commands
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Create a production build in `dist/`. |
+| `npm run preview` | Serve the production build locally. |
+| `npm run lint` | Run ESLint. |
+
+## Application Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Display trending and popular movies and TV series. |
+| `/search?q=<query>` | Display movie and TV search results. |
+| `/:type/:id` | Display details for a movie or TV series. |
+
+Valid values for `type` are `movie` and `tv`.
+
+## Project Structure
+
+```text
+src/
+  api/          TMDB API client and request functions
+  components/   Shared interface components
+  pages/        Route-level page components
+  App.jsx       Application layout and route definitions
+  main.jsx      Application entry point
+```
+
+## Technology
+
+- React
+- React Router
+- Vite
+- Axios
+- TMDB API
+
+## Configuration
+
+`VITE_TMDB_API_KEY` is included in the client-side build. Do not treat it as a private server credential. Apply appropriate restrictions to the key before deploying the application publicly.
+
+## Data Source
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
