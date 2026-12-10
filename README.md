@@ -1,24 +1,37 @@
-# Lumiere
+# lumiere-app
 
-Lumiere is a React single-page application for browsing movies and TV series. It uses the TMDB API to display trending and popular titles, search results, and media details.
+Single-page React application for browsing trending and popular movies and TV series, searching titles, and viewing media details using the TMDB API.
 
-## Requirements
+## Tech Stack
 
-- Node.js 20 or later
-- npm
-- A TMDB API key
+- React 19
+- React Router 7
+- Vite 8
+- Axios
+- TMDB API v3
+
+## Prerequisites
+
+- Node.js (LTS) and npm
+- A TMDB API v3 key
 
 ## Setup
 
-1. Install dependencies:
+1. Clone the repository and install dependencies:
 
    ```bash
+   git clone https://github.com/wibisanabama/lumiere-app.git
+   cd lumiere-app
    npm install
    ```
 
-2. Copy `.env.example` to `.env`.
+2. Create the environment file from the template:
 
-3. Set the TMDB API key in `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Set `VITE_TMDB_API_KEY` in `.env`:
 
    ```env
    VITE_TMDB_API_KEY=your_api_key_here
@@ -30,48 +43,39 @@ Lumiere is a React single-page application for browsing movies and TV series. It
    npm run dev
    ```
 
-## Available Commands
+## Scripts
 
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server. |
-| `npm run build` | Create a production build in `dist/`. |
+| `npm run build` | Build the production bundle into `dist/`. |
 | `npm run preview` | Serve the production build locally. |
-| `npm run lint` | Run ESLint. |
+| `npm run lint` | Run ESLint across the project. |
 
-## Application Routes
+## Routes
 
-| Route | Description |
+| Path | Description |
 | --- | --- |
-| `/` | Display trending and popular movies and TV series. |
-| `/search?q=<query>` | Display movie and TV search results. |
-| `/:type/:id` | Display details for a movie or TV series. |
-
-Valid values for `type` are `movie` and `tv`.
+| `/` | Trending and popular movies and TV series. |
+| `/search?q=<query>` | Multi-search results for movies and TV series. |
+| `/:type/:id` | Media detail view (`type` must be `movie` or `tv`). |
 
 ## Project Structure
 
 ```text
 src/
-  api/          TMDB API client and request functions
-  components/   Shared interface components
-  pages/        Route-level page components
-  App.jsx       Application layout and route definitions
+  api/          TMDB Axios client and endpoint helpers
+  assets/       Static image assets
+  components/   Shared UI components (Navbar, MediaCard)
+  pages/        Route-level views (Home, Search, Details)
+  App.jsx       Layout shell and route definitions
   main.jsx      Application entry point
 ```
 
-## Technology
+## Security Note
 
-- React
-- React Router
-- Vite
-- Axios
-- TMDB API
+`VITE_TMDB_API_KEY` is embedded in the client-side bundle at build time. Configure domain/referrer restrictions on the key in TMDB before public deployment.
 
-## Configuration
-
-`VITE_TMDB_API_KEY` is included in the client-side build. Do not treat it as a private server credential. Apply appropriate restrictions to the key before deploying the application publicly.
-
-## Data Source
+## Attribution
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
